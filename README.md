@@ -14,7 +14,7 @@ The canonical protocol and black-box conformance suite are published by
 [Codex Chief of Staff](https://github.com/akovanda/codex-chief-of-staff).
 Forgehand is an independent worker implementation; its CI runs the upstream
 suite at the exact reviewed revision
-[`6c6478d9fd013032b3e30d2c0878057d33ebf9ee`](https://github.com/akovanda/codex-chief-of-staff/tree/6c6478d9fd013032b3e30d2c0878057d33ebf9ee/conformance/local-worker/v1).
+[`6c6478d9fd013032b3e30d2c0878057d33ebf9ee`](https://github.com/akovanda/codex-chief-of-staff/tree/6c6478d9fd013032b3e30d2c0878057d33ebf9ee/conformance/local-worker-v1).
 
 ## Install
 
@@ -160,6 +160,24 @@ the derived operation id, path, operation, and precondition exactly.
 See [the protocol reference](docs/protocol.md), [privacy design](docs/privacy.md),
 and [threat model](docs/threat-model.md) before embedding Forgehand. The
 `examples/synthetic-repo` directory contains only invented material.
+
+## Implementation map
+
+The worker separates model output from permission to change a repository:
+
+| Path | Responsibility |
+| --- | --- |
+| [`schema.py`](src/forgehand/schema.py) | Validate the closed request and proposal contracts before acting on them |
+| [`workspace.py`](src/forgehand/workspace.py) | Check Git state, authorized paths and file hashes; apply changes and restore the baseline on failure |
+| [`engine.py`](src/forgehand/engine.py) | Coordinate the run lifecycle, bounded retries, cancellation and terminal events |
+| [`provider.py`](src/forgehand/provider.py) | Contact the configured loopback model endpoint |
+| [`validation.py`](src/forgehand/validation.py) | Run the allowed checks with Linux filesystem/network restrictions and process-group timeouts |
+| [`tests/`](tests/) | Exercise synthetic worktrees, fake providers, failure paths and protocol conformance |
+
+Start with the [protocol lifecycle](docs/protocol.md), then follow a request
+through `engine.py`. The [threat model](docs/threat-model.md) describes what the
+validation restrictions do and do not protect. Fixture tests check the worker
+implementation; they do not establish model quality or benchmark speedups.
 
 ## Security boundary
 

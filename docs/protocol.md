@@ -4,7 +4,7 @@ Forgehand implements the canonical, closed `local-worker/v1` process protocol
 published by
 [Codex Chief of Staff](https://github.com/akovanda/codex-chief-of-staff/tree/6c6478d9fd013032b3e30d2c0878057d33ebf9ee/protocol/local-worker/v1).
 CI checks Forgehand with that same immutable revision of the canonical
-[black-box conformance suite](https://github.com/akovanda/codex-chief-of-staff/tree/6c6478d9fd013032b3e30d2c0878057d33ebf9ee/conformance/local-worker/v1).
+[black-box conformance suite](https://github.com/akovanda/codex-chief-of-staff/tree/6c6478d9fd013032b3e30d2c0878057d33ebf9ee/conformance/local-worker-v1).
 
 ## Transport and negotiation
 
